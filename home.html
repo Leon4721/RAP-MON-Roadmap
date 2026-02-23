@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>RapMon — Game Roadmap</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0a0a0f;
+    color: #e8e8f0;
+    font-family: 'Courier New', monospace;
+    padding: 32px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  h1 {
+    font-size: 2rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #f0c040;
+    border-bottom: 2px solid #f0c040;
+    padding-bottom: 12px;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    color: #888;
+    font-size: 0.85rem;
+    margin-bottom: 36px;
+    letter-spacing: 2px;
+  }
+
+  .phase {
+    margin-bottom: 36px;
+  }
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .phase-badge {
+    background: #1a1a2e;
+    border: 2px solid;
+    border-radius: 4px;
+    padding: 4px 12px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .badge-done    { border-color: #44dd88; color: #44dd88; }
+  .badge-partial { border-color: #f0a020; color: #f0a020; }
+  .badge-todo    { border-color: #5588cc; color: #5588cc; }
+  .badge-blocked { border-color: #cc4444; color: #cc4444; }
+
+  .phase-title {
+    font-size: 1.1rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 10px;
+    padding-left: 8px;
+  }
+
+  .item {
+    background: #111120;
+    border-left: 3px solid;
+    border-radius: 0 6px 6px 0;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+  .item-done    { border-color: #44dd88; }
+  .item-partial { border-color: #f0a020; }
+  .item-todo    { border-color: #5588cc; }
+  .item-blocked { border-color: #cc4444; }
+
+  .item-title {
+    font-weight: bold;
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-done    { background: #44dd88; }
+  .dot-partial { background: #f0a020; }
+  .dot-todo    { background: #5588cc; }
+  .dot-blocked { background: #cc4444; }
+
+  .item-detail {
+    color: #888;
+    font-size: 0.75rem;
+    padding-left: 16px;
+  }
+
+  .legend {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: #aaa;
+  }
+
+  .progress-bar-wrap {
+    margin-bottom: 32px;
+  }
+  .progress-label {
+    font-size: 0.8rem;
+    color: #888;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+  .progress-track {
+    background: #1a1a2e;
+    border-radius: 4px;
+    height: 18px;
+    overflow: hidden;
+    border: 1px solid #333;
+    position: relative;
+  }
+  .progress-fill {
+    background: linear-gradient(90deg, #44dd88, #f0c040);
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.3s;
+  }
+  .progress-text {
+    position: absolute;
+    right: 10px;
+    top: 0;
+    line-height: 18px;
+    font-size: 0.72rem;
+    color: #fff;
+    font-weight: bold;
+  }
+
+  .section-divider {
+    border: none;
+    border-top: 1px solid #222;
+    margin: 40px 0 32px;
+  }
+
+  .files-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    margin-top: 12px;
+  }
+  .files-table th {
+    text-align: left;
+    color: #f0c040;
+    border-bottom: 1px solid #333;
+    padding: 6px 12px;
+    letter-spacing: 1px;
+    font-size: 0.72rem;
+  }
+  .files-table td {
+    padding: 7px 12px;
+    border-bottom: 1px solid #1a1a2e;
+    color: #ccc;
+  }
+  .files-table tr:hover td { background: #111120; }
+  .status-chip {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.68rem;
+    font-weight: bold;
+  }
+  .chip-live    { background: #0d3320; color: #44dd88; }
+  .chip-partial { background: #3a2800; color: #f0a020; }
+  .chip-unused  { background: #1a1a2e; color: #5588cc; }
+  .chip-missing { background: #330d0d; color: #cc4444; }
+</style>
+</head>
+<body>
+
+<h1>⚡ RapMon — Dev Roadmap</h1>
+<div class="subtitle">CURRENT STATUS · FEB 2026 · GODOT 4</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="dot dot-done"></div> DONE — working in game</div>
+  <div class="legend-item"><div class="dot dot-partial"></div> PARTIAL — code exists, not connected</div>
+  <div class="legend-item"><div class="dot dot-todo"></div> TODO — designed, not built</div>
+  <div class="legend-item"><div class="dot dot-blocked"></div> BLOCKED — needs prerequisite</div>
+</div>
+
+<div class="progress-bar-wrap">
+  <div class="progress-label">OVERALL COMPLETION</div>
+  <div class="progress-track">
+    <div class="progress-fill" style="width: 42%"></div>
+    <div class="progress-text">~42%</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- PHASE 1: CORE BATTLE -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="phase">
+  <div class="phase-header">
+    <div class="phase-badge badge-done">PHASE 1</div>
+    <div class="phase-title">⚔️ Core Battle System</div>
+  </div>
+  <div class="items">
+    <div class="item item-done">
+      <div class="item-title"><div class="dot dot-done"></div>Turn-based combat loop</div>
+      <div class="item-detail">Player/enemy turns, SPD-based first move, damage calc fully working</div>
+    </div>
+    <div class="item item-done">
+      <div class="item-title"><div class="dot dot-done"></div>5-element system (FIRE/WATER/EARTH/WOOD/METAL)</div>
+      <div class="item-detail">RPS chart working: 1.25× advantage, 0.75× disadvantage, 1.0× neutral</div>
+    </div>
+    <div class="item item-done">
+      <div class="item-title"><div class="dot dot-done"></div>Crowd meter (−100 to +100)</div>
+      <div class="item-detail">Momentum scaling, crowd engagement multiplier, resistance falloff</div>
+    </div>
+    <div class="item item-done">
+      <div class="item-title"><div class="dot dot-done"></div>Combo system</div>
+      <div class="item-detail">Player + enemy combos tracked, resets on hit received</div>
+    </div>
+    <div class="item item-done">
+      <div class="item-title"><div class="dot dot-done"></div>Status effects (burn, slow, armor_break, atk_boost)</div>
+      <div class="item-detail">Applied via moves, tick each turn, expire correctly</div>
+    </div>
+    <div class="item item-done">
+      <div class="item-title"><div class="dot dot-done"></div>Move types (damage, crowd_scale, combo_scale, ultimate)</div>
+      <div class="item-detail">All 4 types working with correct scaling logic</div>
+    </div>
+    <div class="item item-done">
+      <div class="item-title"><div class="dot dot-done"></div>Guard (player + enemy AI)</div>
+      <div class="item-detail">60% damage reduction. Enemy AI guards based on crowd/HP/combo pressure</div>
+    </div>
+    <div class="item item-done">
+      <div class="item-title"><div class="dot dot-done"></div>Boss Phase 2 shift</div>
+      <div class="item-detail">At 50% HP: ATK ×1.1, variance tightens, dialogue triggers</div>
+    </div>
+    <div class="item item-done">
+      <div class="item-title"><div class="dot dot-done"></div>2×2 Battle menu (FIGHT/BAG/GUARD/RUN)</div>
+      <div class="item-detail">3-layer grid: MAIN → ATTACK (3 moves + BACK) → BAG (3 items + BACK)</div>
+    </div>
+    <div class="item item-done">
+      <div class="item-title"><div class="dot dot-done"></div>HP bars (player + enemy)</div>
+      <div class="item-detail">ProgressBar nodes update correctly each turn</div>
+    </div>
+    <div class="item item-done">
+      <div class="item-title"><div class="dot dot-done"></div>Ultimate charge bar (4 squares)</div>
+      <div class="item-detail">Fills +8 per action +crowd bonus. Gold glow when full</div>
+    </div>
+    <div class="item item-done">
+      <div class="item-title"><div class="dot dot-done"></div>Ultimate mini-game (SPACE rhythm)</div>
+      <div class="item-detail">3s timer, 5 presses needed. x0.3–x1.5 damage multiplier</div>
+    </div>
+    <div class="item item-done">
+      <div class="item-title"><div class="dot dot-done"></div>Flee system (speed-based chance)</div>
+      <div class="item-detail">10–90% chance. Blocked on boss fights. Enemy free turn on fail</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- PHASE 2: PROGRESSION -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="phase">
+  <div class="phase-header">
+    <div class="phase-badge badge-done">PHASE 2</div>
+    <div class="phase-title">📈 Progression Systems</div>
+  </div>
+  <div class="items">
+    <div class="item item-done">
+      <div class="item-title"><div class="dot dot-done"></div>XP + Level up</div>
+      <div class="item-detail">Stats grow on level up. SP every 2 levels. Fusion unlocks at 21</div>
+    </div>
+    <div class="item item-done">
+      <div class="item-title"><div class="dot dot-done"></div>Skill tree (unlock/equip moves)</div>
+      <div class="item-detail">30 moves across 5 elements, req_level + SP cost gating</div>
+    </div>
+    <div class="item item-done">
+      <div class="item-title"><div class="dot dot-done"></div>Fusion system (Level 21)</div>
+      <div class="item-detail">Unlock secondary element, equip 1 off-element move per loadout</div>
+    </div>
+    <div class="item item-done">
+      <div class="item-title"><div class="dot dot-done"></div>Equipped moves (3 slots + ultimate)</div>
+      <div class="item-detail">Slots enforced, off-element restricted without fusion</div>
+    </div>
+    <div class="item item-done">
+      <div class="item-title"><div class="dot dot-done"></div>Cash rewards on victory</div>
+      <div class="item-detail">level × $10 ±20% variance. Bosses always 3× drop</div>
+    </div>
+    <div class="item item-partial">
+      <div class="item-title"><div class="dot dot-partial"></div>Gear system (mics)</div>
+      <div class="item-detail">Full gear DB exists (12 mics × 3 tiers). Logic in economy.gd — NOT connected to main.gd</div>
+    </div>
+    <div class="item item-todo">
+      <div class="item-title"><div class="dot dot-todo"></div>Defeat penalty (hospital fee)</div>
+      <div class="item-detail">Logic written in economy.gd. Not triggered on check_defeat(). Hospital dialogue exists</div>
+    </div>
+    <div class="item item-todo">
+      <div class="item-title"><div class="dot dot-todo"></div>Save / Load game</div>
+      <div class="item-detail">save_system.gd fully written. Not wired up to any scene. No save/load UI</div>
+    </div>
+    <div class="item item-todo">
+      <div class="item-title"><div class="dot dot-todo"></div>Character select (choose element)</div>
+      <div class="item-detail">Not built. Player always starts as FIRE with hardcoded loadout</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- PHASE 3: STORY & DIALOGUE -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="phase">
+  <div class="phase-header">
+    <div class="phase-badge badge-partial">PHASE 3</div>
+    <div class="phase-title">🎤 Story & Dialogue</div>
+  </div>
+  <div class="items">
+    <div class="item item-done">
+      <div class="item-title"><div class="dot dot-done"></div>Dialogue panel (typewriter, portraits, choices)</div>
+      <div class="item-detail">dialogue_panel.gd fully working. Signal-connected correctly to main.gd</div>
+    </div>
+    <div class="item item-done">
+      <div class="item-title"><div class="dot dot-done"></div>5 boss dialogues (all 4 scenes each)</div>
+      <div class="item-detail">intro/phase2/victory/defeat for: AKA Keyz, Big Wuzz, Vlad Zoia, iamtyme, blxckmoon</div>
+    </div>
+    <div class="item item-done">
+      <div class="item-title"><div class="dot dot-done"></div>Story flags (tone: friendly/neutral/rude)</div>
+      <div class="item-detail">StoryFlags node tracks choices. Saved per session</div>
+    </div>
+    <div class="item item-partial">
+      <div class="item-title"><div class="dot dot-partial"></div>5-region story structure</div>
+      <div class="item-detail">All dialogue written for Khartoum/Birmingham/Toronto/NOLA/NYC. No scene progression yet — always same boss</div>
+    </div>
+    <div class="item item-todo">
+      <div class="item-title"><div class="dot dot-todo"></div>Tone affecting gameplay</div>
+      <div class="item-detail">Flags tracked but never read back. Rude = harder fight / Friendly = crowd bonus not yet implemented</div>
+    </div>
+    <div class="item item-todo">
+      <div class="item-title"><div class="dot dot-todo"></div>Region intro narration</div>
+      <div class="item-detail">Written in dialogue_manager.gd (khartoum_intro etc). Not triggered anywhere</div>
+    </div>
+    <div class="item item-todo">
+      <div class="item-title"><div class="dot dot-todo"></div>Hospital wakeup scene</div>
+      <div class="item-detail">hospital_wakeup dialogue written. Not triggered on defeat</div>
+    </div>
+    <div class="item item-todo">
+      <div class="item-title"><div class="dot dot-todo"></div>NPC / side characters</div>
+      <div class="item-detail">Not designed yet. Shops, trainers, rivals — all placeholder</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- PHASE 4: WORLD & NAVIGATION -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="phase">
+  <div class="phase-header">
+    <div class="phase-badge badge-todo">PHASE 4</div>
+    <div class="phase-title">🗺️ World Map & Navigation</div>
+  </div>
+  <div class="items">
+    <div class="item item-partial">
+      <div class="item-title"><div class="dot dot-partial"></div>World map logic</div>
+      <div class="item-detail">world_map.gd written: 5 regions, unlock gates, travel costs, encounter tables. No scene/UI attached</div>
+    </div>
+    <div class="item item-todo">
+      <div class="item-title"><div class="dot dot-todo"></div>World map scene (Godot scene file)</div>
+      <div class="item-detail">No .tscn exists. Need clickable city nodes, locked/unlocked states, travel animation</div>
+    </div>
+    <div class="item item-todo">
+      <div class="item-title"><div class="dot dot-todo"></div>Region unlock flow</div>
+      <div class="item-detail">Beat boss → unlock next city. Currently just loops battles with no progression</div>
+    </div>
+    <div class="item item-todo">
+      <div class="item-title"><div class="dot dot-todo"></div>Random encounter system</div>
+      <div class="item-detail">encounter tables per region designed. Not triggered between battles</div>
+    </div>
+    <div class="item item-todo">
+      <div class="item-title"><div class="dot dot-todo"></div>Travel cost (money)</div>
+      <div class="item-detail">Logic in world_map.gd. Not deducted anywhere</div>
+    </div>
+    <div class="item item-todo">
+      <div class="item-title"><div class="dot dot-todo"></div>Scene transitions (battle ↔ map ↔ shop)</div>
+      <div class="item-detail">Currently everything is one scene. Need SceneManager or change_scene_to_packed()</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- PHASE 5: ECONOMY & SHOPS -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="phase">
+  <div class="phase-header">
+    <div class="phase-badge badge-partial">PHASE 5</div>
+    <div class="phase-title">💰 Economy & Shops</div>
+  </div>
+  <div class="items">
+    <div class="item item-done">
+      <div class="item-title"><div class="dot dot-done"></div>Money variable + display</div>
+      <div class="item-detail">player_money in main.gd. Shown in player_label. Rewards on victory</div>
+    </div>
+    <div class="item item-partial">
+      <div class="item-title"><div class="dot dot-partial"></div>Economy system (economy.gd)</div>
+      <div class="item-detail">Full gear DB (12 mics), consumables DB (8 items), shop inventories per region, temp buff system, defeat penalty — all written but NOT connected to main.gd</div>
+    </div>
+    <div class="item item-todo">
+      <div class="item-title"><div class="dot dot-todo"></div>Shop scene / UI</div>
+      <div class="item-detail">No shop .tscn exists. Need buy/sell interface with item list and money display</div>
+    </div>
+    <div class="item item-todo">
+      <div class="item-title"><div class="dot dot-todo"></div>Gear upgrade path (3 tiers)</div>
+      <div class="item-detail">Tier 1 ($150–200), Tier 2 ($750–900), Tier 3 ($3200–4000). Need equip flow in UI</div>
+    </div>
+    <div class="item item-todo">
+      <div class="item-title"><div class="dot dot-todo"></div>Rare items (Mystery Substance, Liquid Bars)</div>
+      <div class="item-detail">Defined in economy.gd. Need shop integration + purchase confirmation UI</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- PHASE 6: POLISH & CONTENT -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="phase">
+  <div class="phase-header">
+    <div class="phase-badge badge-todo">PHASE 6</div>
+    <div class="phase-title">✨ Polish & Content</div>
+  </div>
+  <div class="items">
+    <div class="item item-todo">
+      <div class="item-title"><div class="dot dot-todo"></div>Visual sprites / pixel art</div>
+      <div class="item-detail">No art assets. All UI is placeholder labels. Need boss portraits, player sprite, stage backgrounds</div>
+    </div>
+    <div class="item item-todo">
+      <div class="item-title"><div class="dot dot-todo"></div>Sound effects + music</div>
+      <div class="item-detail">No audio. Need battle BGM per region, hit SFX, crowd cheer, ultimate fanfare</div>
+    </div>
+    <div class="item item-todo">
+      <div class="item-title"><div class="dot dot-todo"></div>Battle animations</div>
+      <div class="item-detail">No animations. Moves just subtract numbers. Need hit flash, screen shake, ultimate cutscene</div>
+    </div>
+    <div class="item item-todo">
+      <div class="item-title"><div class="dot dot-todo"></div>Crowd visualizer</div>
+      <div class="item-detail">Crowd meter is just a number. Should be animated bar with crowd sounds reacting</div>
+    </div>
+    <div class="item item-todo">
+      <div class="item-title"><div class="dot dot-todo"></div>Main menu / title screen</div>
+      <div class="item-detail">Game loads straight into battle. Need title scene with New Game / Continue / Options</div>
+    </div>
+    <div class="item item-todo">
+      <div class="item-title"><div class="dot dot-todo"></div>Settings (volume, controls)</div>
+      <div class="item-detail">Not started</div>
+    </div>
+    <div class="item item-todo">
+      <div class="item-title"><div class="dot dot-todo"></div>Credits / ending sequence</div>
+      <div class="item-detail">blxckmoon victory dialogue written. No credits scene or ending</div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- FILE STATUS TABLE -->
+<div class="phase">
+  <div class="phase-header">
+    <div class="phase-badge badge-partial">FILES</div>
+    <div class="phase-title">📁 Script Status</div>
+  </div>
+
+  <table class="files-table">
+    <thead>
+      <tr>
+        <th>FILE</th>
+        <th>WHAT IT DOES</th>
+        <th>STATUS</th>
+        <th>NOTES</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>main.gd</td>
+        <td>Battle scene controller — everything</td>
+        <td><span class="status-chip chip-live">LIVE</span></td>
+        <td>~960 lines. Core gameplay loop working</td>
+      </tr>
+      <tr>
+        <td>dialogue_panel.gd</td>
+        <td>Typewriter dialogue UI with choices</td>
+        <td><span class="status-chip chip-live">LIVE</span></td>
+        <td>Signal-connected, working correctly</td>
+      </tr>
+      <tr>
+        <td>move_db.gd</td>
+        <td>30 moves across 5 elements</td>
+        <td><span class="status-chip chip-partial">PARTIAL</span></td>
+        <td>Exists but NOT loaded — main.gd has its own inline move dict</td>
+      </tr>
+      <tr>
+        <td>skill_tree.gd</td>
+        <td>Move unlock / equip / fusion logic</td>
+        <td><span class="status-chip chip-partial">PARTIAL</span></td>
+        <td>Written with signals. Not used — main.gd has own inline skill tree</td>
+      </tr>
+      <tr>
+        <td>status_system.gd</td>
+        <td>Status effect engine (burn/slow/etc)</td>
+        <td><span class="status-chip chip-partial">PARTIAL</span></td>
+        <td>Written cleanly. Not used — main.gd has own inline status system</td>
+      </tr>
+      <tr>
+        <td>enemy_ai.gd</td>
+        <td>Enemy move selection, guard logic</td>
+        <td><span class="status-chip chip-partial">PARTIAL</span></td>
+        <td>Written with difficulty tiers. Not used — main.gd has own inline AI</td>
+      </tr>
+      <tr>
+        <td>economy.gd</td>
+        <td>Gear DB, shop inventories, consumables, penalties</td>
+        <td><span class="status-chip chip-partial">PARTIAL</span></td>
+        <td>Fully written. NOT connected. main.gd has own simple item_database</td>
+      </tr>
+      <tr>
+        <td>dialogue_manager.gd</td>
+        <td>Story flags, region intros, all 5-city narrative</td>
+        <td><span class="status-chip chip-partial">PARTIAL</span></td>
+        <td>Full dialogue written. Not used — dialogue_panel.gd handles battle dialogue</td>
+      </tr>
+      <tr>
+        <td>world_map.gd</td>
+        <td>Region unlock, travel costs, encounter tables</td>
+        <td><span class="status-chip chip-partial">PARTIAL</span></td>
+        <td>Logic written. No scene exists. Completely disconnected</td>
+      </tr>
+      <tr>
+        <td>save_system.gd</td>
+        <td>JSON save/load for all game state</td>
+        <td><span class="status-chip chip-unused">UNUSED</span></td>
+        <td>Fully written but never called. No save/load UI exists</td>
+      </tr>
+      <tr>
+        <td>world_map.tscn</td>
+        <td>Clickable world map scene</td>
+        <td><span class="status-chip chip-missing">MISSING</span></td>
+        <td>Does not exist yet</td>
+      </tr>
+      <tr>
+        <td>shop.tscn</td>
+        <td>Shop UI scene</td>
+        <td><span class="status-chip chip-missing">MISSING</span></td>
+        <td>Does not exist yet</td>
+      </tr>
+      <tr>
+        <td>main_menu.tscn</td>
+        <td>Title screen</td>
+        <td><span class="status-chip chip-missing">MISSING</span></td>
+        <td>Does not exist yet</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<hr class="section-divider">
+
+<!-- NEXT PRIORITIES -->
+<div class="phase">
+  <div class="phase-header">
+    <div class="phase-badge badge-partial">NEXT UP</div>
+    <div class="phase-title">🎯 Recommended Next Steps (in order)</div>
+  </div>
+  <div class="items">
+    <div class="item item-partial" style="border-color:#f0c040">
+      <div class="item-title" style="color:#f0c040">① Connect economy.gd to main.gd</div>
+      <div class="item-detail">Swap main.gd's simple item_database for economy.gd's full gear system. Enables 12 mics + defeat penalty</div>
+    </div>
+    <div class="item item-partial" style="border-color:#f0c040">
+      <div class="item-title" style="color:#f0c040">② Wire up save_system.gd</div>
+      <div class="item-detail">Add Save/Load buttons. Call save_game() on victory. Call load_game() on start. ~50 lines of wiring</div>
+    </div>
+    <div class="item item-partial" style="border-color:#f0c040">
+      <div class="item-title" style="color:#f0c040">③ Build world_map.tscn scene</div>
+      <div class="item-detail">5 city buttons. Lock/unlock states. Connect to world_map.gd. Scene transition into battle</div>
+    </div>
+    <div class="item item-partial" style="border-color:#f0c040">
+      <div class="item-title" style="color:#f0c040">④ Build shop.tscn scene</div>
+      <div class="item-detail">Use economy.gd's SHOP_INVENTORY. Show available items per region. Buy/equip gear</div>
+    </div>
+    <div class="item item-partial" style="border-color:#f0c040">
+      <div class="item-title" style="color:#f0c040">⑤ Character select scene</div>
+      <div class="item-detail">Choose starting element → auto-equip starter moves → go to world map</div>
+    </div>
+    <div class="item item-partial" style="border-color:#f0c040">
+      <div class="item-title" style="color:#f0c040">⑥ Region progression flow</div>
+      <div class="item-detail">Beat boss → trigger victory dialogue → unlock next city on world map → narrative advances</div>
+    </div>
+  </div>
+</div>
+
+<div style="margin-top:48px; color:#444; font-size:0.72rem; text-align:center; letter-spacing:2px;">
+  RAPMON DEV ROADMAP · GENERATED FEB 2026 · ~42% COMPLETE
+</div>
+
+</body>
+</html>
